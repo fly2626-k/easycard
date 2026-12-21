@@ -122,6 +122,22 @@ dialog::backdrop{background:rgba(6,18,30,.6)}
 .vote button[aria-pressed=true].x{background:#fdecea;border-color:#c92a2a;color:#a51d1d}
 .newb{position:absolute;top:-9px;left:-7px;z-index:2;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(135deg,#ff6b6b,#f59f00);padding:2px 7px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.18);transform:rotate(-8deg)}
 @media(prefers-reduced-motion:no-preference){.newb{animation:tw 2.2s ease-in-out infinite}@keyframes tw{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25) drop-shadow(0 0 4px #ffd43b)}}}
+#ndlg{width:min(440px,92vw);overflow:hidden;word-break:keep-all;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#ndlg[open]{animation:nup .28s ease-out}@keyframes nup{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+#ndlg .nh{position:relative;padding:22px 22px 18px;background:linear-gradient(135deg,#a8281f,#e8590c);color:#fff}
+#ndlg .ntag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.5px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.22)}
+#ndlg .nrow{display:flex;align-items:center;gap:12px;margin-top:12px}
+#ndlg .nem{flex:none;width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:30px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+#ndlg h3{margin:0;font-size:19px;line-height:1.4;font-weight:800}
+#ndlg .nx{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+#ndlg .nbody{padding:18px 20px 20px;max-height:min(58vh,480px);overflow:auto}
+#ndlg .nstep{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--line);font-size:16px;line-height:1.55}
+#ndlg .nstep:last-of-type{border-bottom:0}
+#ndlg .nnum{flex:none;width:26px;height:26px;margin-top:1px;border-radius:50%;background:var(--blue2);color:light-dark(#fff,#2a0d05);display:grid;place-items:center;font-size:14px;font-weight:800}
+#ndlg .np{margin:0 0 10px;font-size:16px;line-height:1.6}
+#ndlg .nnote{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:light-dark(#fff8db,#3a3212);color:var(--ink);font-size:14.5px;line-height:1.5}
+#ndlg b{color:var(--blue2)}#ndlg .nok:focus,#ndlg .nx:focus{outline:none}
+#ndlg .nok{display:block;width:100%;min-height:50px;margin-top:16px;border:0;border-radius:14px;background:var(--blue2);color:light-dark(#fff,#2a0d05);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
 .verb{background:none;border:0;padding:0;font:inherit;color:var(--blue2);text-decoration:underline;cursor:pointer}
 #vdlg .show{text-align:left}#vdlg h3{margin:0 0 10px}#vdlg ul{margin:0 0 14px;padding-left:20px}#vdlg p{margin:0 0 6px;font-weight:700}
 .main .addr{display:none}
@@ -163,9 +179,11 @@ details.tip ul{margin:4px 0 0;padding-left:20px}details.tip li{margin:2px 0}
  <p>체인점이라도 일부 지점·가맹점은 안 될 수 있어요. 결제 전에 계산대의 이지카드 단말기나 <span class="zh">悠遊卡</span> 스티커를 확인하세요.</p>
  <p>도시 구분은 공식 목록에 없어서 이름과 위치를 보고 따로 붙였어요. 지역이 확실하지 않은 곳은 「기타 지역」에 넣었어요. 「지도」는 구글 지도에서 그 이름을 검색해 줘요.</p>
  <p>「현금 충전」은 공식 목록에서 그 매장에서 현금으로 이지카드 잔액을 채울 수 있다고 표시된 곳이에요.</p>
-<p>버전 <button class="verb" id="verBtn" type="button">v1.1 · 2026.11.30</button></p>
+<p id="nline" hidden><button class="verb" id="nBtn" type="button">📢 공지 다시 보기</button></p>
+<p>버전 <button class="verb" id="verBtn" type="button">v1.2 · 2026.12.21</button></p>
 </div></footer>
-<dialog id="vdlg"><div class="show"><h3>업데이트 내역</h3><p>v1.1 · 2026.11.30</p><ul><li>한 번 열어 두면 인터넷이 없어도 목록·검색·찜 사용 가능</li><li>♥ 찜하기, 「♥ 찜한 곳만」 보기</li><li>가게마다 ⭕ 결제됐어요 / ❌ 안 됐어요 투표</li><li>새로 추가된 곳에 ✨NEW 표시</li><li>최종 업데이트 날짜 표시</li></ul><p>v1.0 · 2026.11.27</p><ul><li>첫 공개: 사용처 목록, 지도, 내 주변, 제보 양식</li></ul><button type="button" id="vclose">닫기</button></div></dialog>
+<dialog id="vdlg"><div class="show"><h3>업데이트 내역</h3><p>v1.2 · 2026.12.21</p><ul><li>앱을 열면 중요한 소식을 공지 창으로 알려 드려요 (한 번 확인하면 다시 안 떠요)</li></ul><p>v1.1 · 2026.11.30</p><ul><li>한 번 열어 두면 인터넷이 없어도 목록·검색·찜 사용 가능</li><li>♥ 찜하기, 「♥ 찜한 곳만」 보기</li><li>가게마다 ⭕ 결제됐어요 / ❌ 안 됐어요 투표</li><li>새로 추가된 곳에 ✨NEW 표시</li><li>최종 업데이트 날짜 표시</li></ul><p>v1.0 · 2026.11.27</p><ul><li>첫 공개: 사용처 목록, 지도, 내 주변, 제보 양식</li></ul><button type="button" id="vclose">닫기</button></div></dialog>
+<dialog id="ndlg" aria-labelledby="nt"><div class="nh"><span class="ntag">📢 알려 드려요</span><button type="button" class="nx" id="nx" aria-label="닫기">✕</button><div class="nrow"><div class="nem" id="nem" hidden></div><h3 id="nt"></h3></div></div><div class="nbody"><div id="nb"></div><button type="button" class="nok" id="nclose" autofocus>확인했어요</button></div></dialog>
 <dialog id="dlg"><div class="show">
  <p class="ask zh">請問可以用悠遊卡嗎？</p>
  <p class="py">Qǐngwèn kěyǐ yòng Yōuyóukǎ ma? · 이지카드로 결제할 수 있나요?</p>
@@ -291,6 +309,26 @@ $('meBtn').addEventListener('click',()=>{
   $('mestat').textContent=tw?'목록 맨 위에 가까운 곳을 모아 두었어요. 다시 누르면 꺼져요.':'지금 대만 밖에 계셔서 거리가 멀게 나와요. 대만에서 쓰면 가까운 순으로 보여요.';render()},
   e=>{$('mestat').textContent=e.code===1?'위치 권한이 꺼져 있어요. 브라우저 설정에서 이 사이트의 위치 권한을 허용해 주세요.':'위치를 찾지 못했어요. 잠시 후 다시 눌러 주세요.'},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})});
 
+// 공지: 「반영」 탭 M2 칸. 첫 줄 = 제목, 줄바꿈 또는 // 로 줄 나눔, **굵게**. 비우면 안 뜸.
+let NT='';
+const nesc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hsh(t){let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return String(h)}
+function showN(){const ls2=NT.split(/\r?\n|\/\//).map(v=>v.trim()).filter(Boolean);if(!ls2.length)return;
+ const f=v=>nesc(v).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');let t=ls2[0];
+ const em=t.match(/^(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)\s*/u);
+ if(em){$('nem').textContent=em[1];$('nem').hidden=false;t=t.slice(em[0].length)}else $('nem').hidden=true;
+ $('nt').innerHTML=f(t);const C='①②③④⑤⑥⑦⑧⑨⑩';
+ $('nb').innerHTML=ls2.slice(1).map(v=>{const k=C.indexOf(v[0]);
+  if(k>=0)return '<div class="nstep"><span class="nnum">'+(k+1)+'</span><span>'+f(v.slice(1).trim())+'</span></div>';
+  if(/^[※*]/.test(v))return '<p class="nnote">💡 '+f(v.slice(1).trim())+'</p>';
+  return '<p class="np">'+f(v)+'</p>'}).join('');
+ $('ndlg').querySelector('.nbody').scrollTop=0;
+ try{$('ndlg').showModal()}catch(e){$('ndlg').setAttribute('open','')}}
+function notice(all){NT=((all[1]||[])[12]||'').trim();$('nline').hidden=!NT;if(!NT)return;
+ if(ls('ec-notice','')===hsh(NT))return;if(document.querySelector('dialog[open]'))return;showN()}
+const nDone=()=>{ss('ec-notice',hsh(NT));$('ndlg').close()};$('nclose').addEventListener('click',nDone);$('nx').addEventListener('click',nDone);
+$('ndlg').addEventListener('cancel',()=>ss('ec-notice',hsh(NT)));
+$('nBtn').addEventListener('click',showN);
 const CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vSqr1I53c2IQEOkNdCSpuat7gZVu1CPaUpyaLquUvRkoSDgoTAO8hbvANppdyS0E9wdfqGINKXVzxGN/pub?gid=149787148&single=true&output=csv';
 function parseCSV(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
  if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
@@ -298,7 +336,7 @@ function parseCSV(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length
  if(f||row.length){row.push(f);out.push(row)}return out}
 function pick(list,v,def){v=(v||'').trim();if(!v)return def;let i=list.findIndex(x=>x===v);if(i<0)i=list.findIndex(x=>x.includes(v)||v.includes(x.split('·')[0]));return i<0?def:i}
 function useCSV(t){
- const all=parseCSV(t);if(all.length<2)return false;const up=(all[1][11]||'').trim();if(up){const um=up.match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);$('upd').textContent='최종 업데이트 '+(um?um[1]+'.'+um[2].padStart(2,'0')+'.'+um[3].padStart(2,'0'):up)}
+ const all=parseCSV(t);if(all.length<2)return false;notice(all);const up=(all[1][11]||'').trim();if(up){const um=up.match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);$('upd').textContent='최종 업데이트 '+(um?um[1]+'.'+um[2].padStart(2,'0')+'.'+um[3].padStart(2,'0'):up)}
  cnt={};all.slice(1).forEach(c=>{const z=(c[13]||'').trim();if(z)cnt[z]=[+c[14]||0,+c[15]||0]});
  const rows=all.slice(1).filter(c=>(c[0]||c[1]||'').trim()&&(c[9]||'').trim()!=='숨김');if(!rows.length)return false;
  const mk=c=>{const z=(c[1]||c[0]).trim(),ys=[...new Set((c[3]||'').split('|').map(v=>v.trim()).filter(Boolean).map(v=>pick(D.cities,v,7)))];
